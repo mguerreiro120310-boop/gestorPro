@@ -1,0 +1,32 @@
+{
+    "name": "gestorpro/platform",
+    "description": "GestorPro — Plataforma SaaS multiempresa para criação e gerenciamento de lojas virtuais",
+    "type": "project",
+    "require": {
+        "php": ">=8.2",
+        "ext-pdo": "*",
+        "ext-pdo_mysql": "*",
+        "ext-json": "*",
+        "ext-mbstring": "*",
+        "ext-openssl": "*",
+        "ext-fileinfo": "*",
+        "ext-curl": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\Core\\": "includes/",
+            "App\\Middleware\\": "includes/",
+            "App\\Repositories\\": "includes/",
+            "App\\Services\\PaymentGateway\\": "includes/",
+            "App\\Services\\": "includes/",
+            "App\\Controllers\\Admin\\": "includes/",
+            "App\\Controllers\\Storefront\\": "includes/",
+            "App\\Controllers\\Webhook\\": "includes/",
+            "App\\Controllers\\": "includes/",
+            "App\\Helpers\\": "config/"
+        },
+        "files": [
+            "config/functions.php"
+        ]
+    }
+}
