@@ -36,7 +36,11 @@ final class TenantResolver
             'localhost',
             '127.0.0.1',
         ];
-        return in_array($host, $allowed, true);
+        if (in_array($host, $allowed, true)) {
+            return true;
+        }
+        // Reconhece o domínio padrão do Render (*.onrender.com) como host da plataforma
+        return str_ends_with($host, '.onrender.com');
     }
 
     /**
