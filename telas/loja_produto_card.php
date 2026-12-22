@@ -29,6 +29,10 @@ $outOfStock = (int) ($p['stock_quantity'] ?? 0) <= 0;
     </div>
     <?php if ($outOfStock): ?>
       <span class="badge badge-neutral" style="justify-content:center; padding:8px;">Esgotado</span>
+    <?php elseif (store_customer((int) $store['id']) === null): ?>
+      <a href="<?= e(store_url($store, 'entrar')) ?>" class="btn btn-soft btn-sm btn-block">
+        <i data-lucide="lock" width="14" height="14"></i> Entrar para comprar
+      </a>
     <?php else: ?>
       <form method="POST" action="<?= e(store_url($store, 'carrinho/adicionar')) ?>">
         <?= csrf_field() ?>

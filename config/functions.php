@@ -221,6 +221,17 @@ if (!function_exists('is_active_route')) {
     }
 }
 
+if (!function_exists('store_customer')) {
+    function store_customer(int $storeId): ?array
+    {
+        $customers = Session::get('store_customers', []);
+        if (!is_array($customers) || empty($customers[$storeId])) {
+            return null;
+        }
+        return is_array($customers[$storeId]) ? $customers[$storeId] : null;
+    }
+}
+
 if (!function_exists('format_date_br')) {
     function format_date_br(?string $dateTime, bool $withTime = true): string
     {

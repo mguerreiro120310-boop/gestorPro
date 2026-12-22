@@ -25,6 +25,10 @@ final class CartController
     {
         $store = TenantContext::store();
         $storeId = TenantContext::storeId();
+        if (store_customer($storeId) === null) {
+            Session::flash('warning', 'Faça login ou crie sua conta de cliente para acessar o carrinho e comprar.');
+            return Response::redirect(store_url($store, 'entrar'));
+        }
 
         return View::render('loja_carrinho', [
             'title' => 'Carrinho — ' . $store['name'],
@@ -38,6 +42,10 @@ final class CartController
     {
         $store = TenantContext::store();
         $storeId = TenantContext::storeId();
+        if (store_customer($storeId) === null) {
+            Session::flash('warning', 'Entre na sua conta de cliente (ou crie uma grátis) para adicionar produtos ao carrinho.');
+            return Response::redirect(store_url($store, 'entrar'));
+        }
         $productId = (int) $request->post('product_id', 0);
         $qty = max(1, (int) $request->post('quantity', 1));
 

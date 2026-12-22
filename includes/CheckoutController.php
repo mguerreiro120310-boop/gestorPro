@@ -31,6 +31,10 @@ final class CheckoutController
     {
         $store = TenantContext::store();
         $storeId = TenantContext::storeId();
+        if (store_customer($storeId) === null) {
+            Session::flash('warning', 'Faça login na sua conta de cliente para finalizar a compra.');
+            return Response::redirect(store_url($store, 'entrar'));
+        }
         $summary = $this->cart->getSummary($storeId);
 
         if ($summary['items'] === []) {
@@ -55,6 +59,10 @@ final class CheckoutController
     public function placeOrder(Request $request): Response
     {
         $store = TenantContext::store();
+        if (store_customer((int) $store['id']) === null) {
+            Session::flash('warning', 'Faça login na sua conta de cliente para finalizar a compra.');
+            return Response::redirect(store_url($store, 'entrar'));
+        }
 
         try {
             $order = $this->orderService->createOrderFromCart($store, $request->post());

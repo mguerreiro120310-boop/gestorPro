@@ -1,6 +1,7 @@
 <?php
 $initialShipCost = isset($shippingMethods[0]['calculated_cost']) ? (float) $shippingMethods[0]['calculated_cost'] : 0.0;
 $initialGrandTotal = max(0.0, (float) $cartSummary['total_without_shipping'] + $initialShipCost);
+$loggedCustomer = store_customer((int) $store['id']) ?? [];
 ?>
 <section class="sf-section" data-checkout-subtotal="<?= e((string) $cartSummary['total_without_shipping']) ?>">
   <div class="sf-stepper">
@@ -12,7 +13,7 @@ $initialGrandTotal = max(0.0, (float) $cartSummary['total_without_shipping'] + $
   </div>
 
   <h1 style="font-size:1.7rem; margin-bottom:6px;">Finalizar pedido</h1>
-  <p class="text-sm text-muted mb-4">Compra rápida e segura — você não precisa criar senha para comprar.</p>
+  <p class="text-sm text-muted mb-4">Confira seus dados de contato, entrega e pagamento para concluir a compra.</p>
 
   <form method="POST" action="<?= e(store_url($store, 'checkout')) ?>">
     <?= csrf_field() ?>
@@ -22,16 +23,16 @@ $initialGrandTotal = max(0.0, (float) $cartSummary['total_without_shipping'] + $
           <h3 class="card-title mb-3">1. Seus dados para contato</h3>
           <div class="form-group">
             <label class="form-label">Nome completo *</label>
-            <input type="text" name="customer_name" class="form-control" minlength="3" maxlength="120" data-counter placeholder="Como devemos chamar você?" autocomplete="name" required>
+            <input type="text" name="customer_name" class="form-control" minlength="3" maxlength="120" data-counter value="<?= e($loggedCustomer['name'] ?? '') ?>" placeholder="Como devemos chamar você?" autocomplete="name" required>
           </div>
           <div class="form-row">
             <div class="form-group">
               <label class="form-label">E-mail (para receber o comprovante) *</label>
-              <input type="email" name="customer_email" class="form-control" maxlength="150" placeholder="voce@exemplo.com.br" autocomplete="email" required>
+              <input type="email" name="customer_email" class="form-control" maxlength="150" value="<?= e($loggedCustomer['email'] ?? '') ?>" placeholder="voce@exemplo.com.br" autocomplete="email" required>
             </div>
             <div class="form-group">
               <label class="form-label">Celular / WhatsApp *</label>
-              <input type="tel" name="customer_phone" class="form-control" inputmode="numeric" maxlength="15" data-mask="phone" placeholder="(11) 99999-0000" autocomplete="tel" required>
+              <input type="tel" name="customer_phone" class="form-control" inputmode="numeric" maxlength="15" data-mask="phone" value="<?= e($loggedCustomer['phone'] ?? '') ?>" placeholder="(11) 99999-0000" autocomplete="tel" required>
             </div>
           </div>
         </div>

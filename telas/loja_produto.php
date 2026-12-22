@@ -58,19 +58,31 @@ $mainImage = $images[0]['file_path'] ?? null;
       </div>
 
       <?php if ((int) $product['stock_quantity'] > 0): ?>
-        <form method="POST" action="<?= e(store_url($store, 'carrinho/adicionar')) ?>" class="flex items-center flex-wrap gap-3">
-          <?= csrf_field() ?>
-          <input type="hidden" name="product_id" value="<?= (int) $product['id'] ?>">
-          <div style="width:110px;">
-            <label class="form-label text-xs">Quantidade</label>
-            <input type="number" name="quantity" min="1" max="<?= min(999, (int) $product['stock_quantity']) ?>" value="1" class="form-control">
+        <?php if (store_customer((int) $store['id']) === null): ?>
+          <div class="alert alert-info" style="margin-bottom:12px;">
+            <span>Para comprar este produto, faça login ou crie sua conta gratuita nesta loja.</span>
           </div>
-          <div style="flex:1; padding-top:20px;">
-            <button type="submit" class="btn btn-primary btn-lg btn-block">
-              <i data-lucide="shopping-cart" width="18" height="18"></i> Adicionar ao carrinho
-            </button>
+          <div class="flex flex-wrap gap-2">
+            <a href="<?= e(store_url($store, 'entrar')) ?>" class="btn btn-primary btn-lg" style="flex:1;">
+              <i data-lucide="log-in" width="17" height="17"></i> Entrar para comprar
+            </a>
+            <a href="<?= e(store_url($store, 'criar-conta')) ?>" class="btn btn-secondary btn-lg">Criar conta</a>
           </div>
-        </form>
+        <?php else: ?>
+          <form method="POST" action="<?= e(store_url($store, 'carrinho/adicionar')) ?>" class="flex items-center flex-wrap gap-3">
+            <?= csrf_field() ?>
+            <input type="hidden" name="product_id" value="<?= (int) $product['id'] ?>">
+            <div style="width:110px;">
+              <label class="form-label text-xs">Quantidade</label>
+              <input type="number" name="quantity" min="1" max="<?= min(999, (int) $product['stock_quantity']) ?>" value="1" class="form-control">
+            </div>
+            <div style="flex:1; padding-top:20px;">
+              <button type="submit" class="btn btn-primary btn-lg btn-block">
+                <i data-lucide="shopping-cart" width="18" height="18"></i> Adicionar ao carrinho
+              </button>
+            </div>
+          </form>
+        <?php endif; ?>
       <?php endif; ?>
     </div>
 

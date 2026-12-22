@@ -24,6 +24,7 @@ use App\Controllers\Admin\SubscriptionController;
 use App\Controllers\Admin\ProfileController;
 use App\Controllers\Admin\PlatformAdminController;
 use App\Controllers\Storefront\StorefrontController;
+use App\Controllers\Storefront\StorefrontAuthController;
 use App\Controllers\Storefront\CartController;
 use App\Controllers\Storefront\CheckoutController;
 use App\Controllers\Webhook\PaymentWebhookController;
@@ -153,6 +154,12 @@ return function (Router $platform, Router $storefront): void {
     $storefront->get('/catalogo', [StorefrontController::class, 'catalog']);
     $storefront->get('/categoria/{slug}', [StorefrontController::class, 'category']);
     $storefront->get('/produto/{slug}', [StorefrontController::class, 'product']);
+
+    $storefront->get('/entrar', [StorefrontAuthController::class, 'showLogin']);
+    $storefront->post('/entrar', [StorefrontAuthController::class, 'login'], [CsrfMiddleware::class, RateLimitMiddleware::class]);
+    $storefront->get('/criar-conta', [StorefrontAuthController::class, 'showRegister']);
+    $storefront->post('/criar-conta', [StorefrontAuthController::class, 'register'], [CsrfMiddleware::class, RateLimitMiddleware::class]);
+    $storefront->post('/sair', [StorefrontAuthController::class, 'logout'], [CsrfMiddleware::class]);
 
     $storefront->get('/carrinho', [CartController::class, 'show']);
     $storefront->post('/carrinho/adicionar', [CartController::class, 'add'], [CsrfMiddleware::class]);

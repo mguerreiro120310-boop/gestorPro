@@ -50,11 +50,24 @@ $cartCount = (int) ($cartSummary['total_items'] ?? 0);
         </button>
       </form>
 
-      <a href="<?= e(store_url($store, 'carrinho')) ?>" class="sf-cart-btn">
-        <i data-lucide="shopping-cart" width="17" height="17"></i>
-        <span>Carrinho</span>
-        <span class="sf-cart-count"><?= $cartCount ?></span>
-      </a>
+      <?php $loggedCustomer = store_customer((int) $store['id']); ?>
+      <div class="flex items-center gap-2">
+        <?php if ($loggedCustomer): ?>
+          <span class="text-xs text-muted hide-xs">Olá, <strong><?= e(explode(' ', $loggedCustomer['name'])[0]) ?></strong></span>
+          <form method="POST" action="<?= e(store_url($store, 'sair')) ?>" style="display:inline;" data-no-loading>
+            <?= csrf_field() ?>
+            <button type="submit" class="btn btn-secondary btn-sm">Sair</button>
+          </form>
+          <a href="<?= e(store_url($store, 'carrinho')) ?>" class="sf-cart-btn">
+            <i data-lucide="shopping-cart" width="17" height="17"></i>
+            <span>Carrinho</span>
+            <span class="sf-cart-count"><?= $cartCount ?></span>
+          </a>
+        <?php else: ?>
+          <a href="<?= e(store_url($store, 'entrar')) ?>" class="btn btn-secondary btn-sm">Entrar</a>
+          <a href="<?= e(store_url($store, 'criar-conta')) ?>" class="btn btn-primary btn-sm">Criar conta</a>
+        <?php endif; ?>
+      </div>
     </div>
 
     <div class="sf-cat-bar">
