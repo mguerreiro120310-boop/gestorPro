@@ -1,0 +1,7 @@
+.git
+.env
+storage/*.log
+uploads/*
+!uploads/.htaccess
+.DS_Store
+Thumbs.db
